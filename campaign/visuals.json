@@ -1,0 +1,8 @@
+[
+ {"id":"01-portrait","img":"photos/01-portrait.jpg","time":"03:07 AM","line":"Une pièce.<br>Une seule chance."},
+ {"id":"02-appel","img":"photos/02-appel.jpg","time":"03:07 AM","line":"« Il est en ligne. »"},
+ {"id":"03-toucher","img":"photos/03-toucher.jpg","time":"03:08 AM","line":"Elle est à toi."},
+ {"id":"04-clou","img":"photos/04-clou.jpg","time":"03:08 AM","line":"« Clou ».<br>1 seule pièce."},
+ {"id":"05-rendormie","img":"photos/05-rendormie.jpg","time":"03:09 AM","line":"Vendu. (à elle)"},
+ {"id":"06-detail","img":"photos/06-detail.jpg","time":"03:09 AM","line":"Le détail fait la pièce."}
+]

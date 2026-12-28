@@ -4,3 +4,5 @@
 cartoon-reel/shots/
 node_modules/
 .env
+campaign/photos/
+campaign/out/

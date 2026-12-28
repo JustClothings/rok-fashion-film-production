@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>RÖK campagne</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+#c{position:relative;overflow:hidden;background:#4a0b22;font-family:Inter,sans-serif;color:#fff}
+#ph{position:absolute;left:0;top:0;width:100%;background-size:cover;background-position:center top}
+#ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,2,10,.35) 0%,rgba(20,2,10,0) 18%,rgba(20,2,10,0) 62%,rgba(40,4,18,.85) 100%)}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.panel{position:absolute;left:0;right:0;bottom:0;background:
+ repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 3px,transparent 3px 106px),
+ repeating-linear-gradient(-45deg,rgba(0,0,0,.18) 0 3px,transparent 3px 106px),
+ radial-gradient(ellipse at 50% 0%,#8e1f45 0%,#5e0e2c 55%,#3d0619 100%)}
+.stamp{position:absolute;left:90px;top:150px;font-weight:800;font-size:34px;letter-spacing:2px;display:flex;align-items:center;gap:14px;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.stamp i{width:18px;height:18px;border-radius:50%;background:#ff2a2a;display:inline-block}
+.stamp b{font-weight:600;opacity:.9;margin-left:10px}
+.logo{font-weight:900;letter-spacing:.12em;background:linear-gradient(180deg,#fff 0%,#c9ced8 45%,#7d8594 50%,#e9edf3 72%,#9aa1ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(26,2,16,.6);filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.line{font-family:Caladea,"Liberation Serif",serif;font-style:italic;line-height:1.18}
+.sub{font-weight:800;letter-spacing:.14em;font-size:26px;color:#f3e6d3}
+.cta{display:inline-block;margin-top:26px;padding:16px 38px;border-radius:60px;background:linear-gradient(180deg,#fff,#c9ced8 50%,#e9edf3);color:#3a0617;font-weight:900;font-size:34px}
+.txt{position:absolute;left:90px;right:130px}
+</style></head><body><div id="c"><div id="ph"></div><div class="grain"></div><div class="panel" id="pn"></div>
+<div class="stamp" id="st"></div><div class="txt" id="tx"></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+const fmt=q.get('fmt')||'feed', W=1080, H=fmt==='story'?1920:1350;
+const c=document.getElementById('c');c.style.width=W+'px';c.style.height=H+'px';
+const ph=document.getElementById('ph');ph.style.backgroundImage=`url("${q.get('img')}")`;
+const panelH=fmt==='story'?420:0; ph.style.height=(H-panelH+60)+'px';
+document.getElementById('pn').style.height=panelH+'px';
+const time=q.get('time')||'03:07 AM';
+document.getElementById('st').innerHTML=`<i></i>REC<b>${time}</b>`;
+const line=q.get('line')||'Une pièce. Une seule chance.';
+const tx=document.getElementById('tx');
+if(fmt==='story'){tx.style.bottom='440px';tx.style.top='auto';
+ tx.innerHTML=`<div class="logo" style="font-size:150px">RÖK</div><div class="line" style="font-size:76px;margin-top:8px">${line}</div>`;
+ const b=document.createElement('div');b.className='txt';b.style.bottom='120px';b.style.textAlign='left';
+ b.innerHTML=`<div class="sub">MAROQUINERIE &amp; PIÈCES VINTAGE Y2K</div><div class="cta">Lien en bio</div>`;c.appendChild(b);
+}else{tx.style.bottom='110px';
+ tx.innerHTML=`<div class="logo" style="font-size:132px">RÖK</div><div class="line" style="font-size:62px;margin-top:6px">${line}</div><div class="sub" style="margin-top:22px">MAROQUINERIE &amp; PIÈCES VINTAGE Y2K</div>`;}
+</script></body></html>
