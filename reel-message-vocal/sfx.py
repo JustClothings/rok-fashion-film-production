@@ -30,9 +30,9 @@ city=lp(noise(D),400)*.05+bp(noise(D),600,1500)*.008
 out+=room*(1-gate(17.8,24.6)) + city*gate(17.8,24.6) + lp(noise(D),120)*.02*gate(27.6,35.5)
 for t0 in (19.0,22.4): d=2.4; n=int(d*SR); add(bp(noise(d),250,900)*np.sin(np.linspace(0,np.pi,n))**2,t0,.05)  # distant cars
 add(mix(tone(2600,.6,9)*.6,tone(3900,.4,12)*.3),1.0,.04)          # a bottle set down on the vanity
-for k in range(2): add(buzz(.55),2.4+k*.9,.34)                     # matches the glow pulses (t % 0.9 < 0.55)
-add(mix(tone(1900,.05,80),bp(noise(.03),1500,6000)*.4),5.35,.35)  # finger tap on the screen
-add(mix(tone(880,.12,20)*.5,tone(1320,.14,18)*.4),5.45,.18)        # call connects
+for k in range(2): add(buzz(.55),1.8+k*.9,.34)                     # matches the glow pulses (t % 0.9 < 0.55)
+add(mix(tone(1900,.05,80),bp(noise(.03),1500,6000)*.4),4.9,.35)  # finger tap on the screen
+add(mix(tone(880,.12,20)*.5,tone(1320,.14,18)*.4),5.0,.18)        # call connects
 add(breath(1.3,400,3000,'in'),21.1,.2); add(breath(1.8,250,1800,'out'),22.6,.17)  # deep breath at the window
 d=.7; n=int(d*SR); add(bp(noise(d),300,2500)*np.sin(np.linspace(0,np.pi,n))**2,27.45,.04)  # soft cut into the bedroom
 add(mix(tone(1318,1.6,2.5)*.6,tone(1976,1.2,3.5)*.3,tone(2637,.8,5)*.15),33.7,.18)  # end card chime
