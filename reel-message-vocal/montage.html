@@ -1,70 +1,91 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Message vocal — montage 9:16</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Appel de nuit — montage 9:16</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
-#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
-.pl{position:absolute;left:0;top:0;transform-origin:0 0;display:none;will-change:transform}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d0a1c}
+.pl{position:absolute;left:0;top:0;transform-origin:0 0;display:none}
 #fx{position:absolute;inset:0;pointer-events:none}
-#grain{position:absolute;inset:-200px;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(5,0,12,.55) 100%)}
+#grain{position:absolute;inset:-200px;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(5,0,12,.5) 100%)}
 #black{position:absolute;inset:0;background:#000;opacity:0}
-#sub{position:absolute;left:90px;right:90px;bottom:520px;text-align:center;font-family:Caladea,"Liberation Serif",serif;font-style:italic;font-size:62px;line-height:1.2;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+#sub{position:absolute;left:90px;right:90px;bottom:500px;text-align:center;text-wrap:balance;font-family:Inter,sans-serif;font-weight:600;font-size:54px;line-height:1.22;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+#sub span{background:rgba(10,6,16,.5);padding:4px 16px 8px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;font-family:Inter,sans-serif}
 #end .logo{font-weight:900;font-size:190px;letter-spacing:.12em;background:linear-gradient(180deg,#fff 0%,#c9ced8 45%,#7d8594 50%,#e9edf3 72%,#9aa1ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #end .l2{font-family:Caladea,serif;font-style:italic;color:#f3e6d3;font-size:54px;margin-top:10px}
 #end .cta{margin-top:60px;padding:16px 40px;border-radius:60px;background:linear-gradient(180deg,#fff,#c9ced8 50%,#e9edf3);color:#3a0617;font-weight:900;font-size:38px}
 </style></head><body><div id="v">
-<img class="pl" id="p1" src="keyframes/p1-coiffeuse.jpg"><img class="pl" id="p2" src="keyframes/p2-lit.jpg"><img class="pl" id="p3" src="keyframes/p3-visage.jpg"><img class="pl" id="p4" src="keyframes/p4-fenetre.jpg">
+<img class="pl" id="a" src="keyframes/a-coiffeuse-dos.jpg"><img class="pl" id="b" src="keyframes/b-appel.jpg"><img class="pl" id="c" src="keyframes/c-miroir.jpg"><img class="pl" id="d" src="keyframes/d-fenetre-sac.jpg">
+<img class="pl" id="e" src="keyframes/p4-fenetre.jpg"><img class="pl" id="f" src="keyframes/p2-lit.jpg"><img class="pl" id="g" src="keyframes/p1-coiffeuse.jpg"><img class="pl" id="h" src="keyframes/p3-visage.jpg">
 <svg id="fx" width="1080" height="1920"></svg>
 <div id="grain"></div><div id="vig"></div><div id="black"></div>
 <div id="sub"></div>
 <div id="end"><div class="logo">RÖK</div><div class="l2">Les belles pièces gardent leur valeur.</div><div class="cta">Lien en bio</div></div>
 </div>
 <script>
-const FPS=24; window.DURATION=30; window.FPS=FPS;
+const FPS=24; window.FPS=FPS; window.DURATION=35.5;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a));
 const ease=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}, lerp=(a,b,k)=>a+(b-a)*k;
-const S=1920/1008; // source → screen scale at zoom 1
-// plans: [start,end,id, from{cx,cy,z}, to{cx,cy,z}]  (cx,cy in source pixels)
-const PL=[
- [0,5,'p1',{cx:583,cy:504,z:1.0},{cx:1150,cy:504,z:1.04}],
- [5,9.5,'p2',{cx:470,cy:520,z:1.0},{cx:470,cy:470,z:1.06}],
- [9.5,19.5,'p3',{cx:1030,cy:690,z:1.0},{cx:1080,cy:680,z:1.08}],
- [19.5,30,'p4',{cx:1060,cy:504,z:1.07},{cx:1060,cy:504,z:1.0}],
+const S=1920/1008; // source px → screen px at zoom 1 (images are 1792x1008)
+/* Shot list, in story order. [start, end, image, from{cx,cy,z}, to{cx,cy,z}, extra] — cx,cy in source pixels */
+const SH=[
+ [0.0, 2.4,'a',{cx:896,cy:504,z:1.00},{cx:896,cy:495,z:1.04},''],        // 1 vanity from behind: she gets ready
+ [2.4, 3.8,'a',{cx:1270,cy:520,z:1.50},{cx:1280,cy:525,z:1.60},'buzz'],  // 2 the phone on the vanity lights up
+ [3.8, 6.4,'b',{cx:1240,cy:504,z:1.00},{cx:1010,cy:504,z:1.04},'tap'],   // 3 "bestie ♥" — she answers
+ [6.4,10.8,'c',{cx:1150,cy:504,z:1.00},{cx:1170,cy:480,z:1.06},''],      // 4 mirror: the voice starts
+ [10.8,14.8,'h',{cx:1030,cy:690,z:1.00},{cx:1080,cy:680,z:1.08},'rim'],  // 5 close-up: she listens
+ [14.8,17.8,'g',{cx:640,cy:504,z:1.02},{cx:860,cy:500,z:1.06},''],       // 6 profile and reflection
+ [17.8,21.0,'d',{cx:900,cy:504,z:1.00},{cx:900,cy:482,z:1.05},'lights'], // 7 at the window, the bag on her shoulder
+ [21.0,24.6,'e',{cx:1060,cy:504,z:1.07},{cx:1060,cy:504,z:1.00},'lights'],// 8 looking at the city, deep breath
+ [24.6,27.6,'c',{cx:1060,cy:600,z:1.25},{cx:1260,cy:600,z:1.25},''],     // 9 the bag on the vanity
+ [27.6,31.0,'f',{cx:470,cy:504,z:1.00},{cx:470,cy:480,z:1.06},'glow'],   // 10 asleep, the phone still lit
+ [31.0,33.6,'f',{cx:620,cy:336,z:1.50},{cx:620,cy:336,z:1.62},''],       // 11 her sleeping face
 ];
-let ctx={};
-function place(id,cx,cy,z){const el=document.getElementById(id);const k=S*z;el.style.display='block';el.style.transform=`translate(${540-cx*k}px,${960-cy*k}px) scale(${k})`;return p=>[540+(p[0]-cx)*k,960+(p[1]-cy)*k,k]}
-// city light positions for twinkle (source px), avoiding her silhouette
-const LIGHTS=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;while(LIGHTS.length<70){const x=300+r()*1150,y=420+r()*560;if(x>820&&x<1260&&y>150)continue;LIGHTS.push([x,y,r()*6.28,0.6+r()*1.8])}}
-const SUBS=[[10.0,11.6,"Hey, c'est moi…"],[12.1,14.0,"Je sais qu'il est tard."],[14.3,16.4,"Je voulais juste te dire un truc."],[17.0,19.2,"Arrête de douter de toi."],[20.3,23.2,"Les belles pièces<br>ne perdent jamais leur valeur…"],[23.8,24.8,"Toi non plus."],[25.4,27.0,"Allez, dors bien. Je t'aime."]];
+const SUBS=[
+ [6.8,8.4,"Hey, c'est moi."],
+ [8.6,10.7,"Je t'appelle juste pour te rappeler un truc."],
+ [11.0,12.8,"T'es belle, t'es forte…"],
+ [12.9,14.6,"t'es incroyable."],
+ [15.0,17.6,"Parfois, on a besoin qu'on nous le redise."],
+ [18.0,20.8,"T'es exactement là où tu dois être."],
+ [21.6,23.0,"Et je suis fière de toi."],
+ [23.2,24.4,"Vraiment."],
+ [24.8,27.4,"Comme les belles pièces, ta valeur ne bouge pas."],
+ [27.9,29.6,"Allez, dors bien."],
+ [29.9,31.4,"Je t'aime."],
+];
+const LIGHTS={};
+function lights(id){if(LIGHTS[id])return LIGHTS[id];const L=[];let s=id==='d'?3:7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const box=id==='d'?[1180,1600,440,1000,700,1150]:[300,1450,420,980,820,1260];
+ while(L.length<70){const x=box[0]+r()*(box[1]-box[0]),y=box[2]+r()*(box[3]-box[2]);if(x>box[4]&&x<box[5])continue;L.push([x,y,r()*6.28,.6+r()*1.8])}
+ return LIGHTS[id]=L}
 window.T=function(t){
- for(const id of ['p1','p2','p3','p4']) document.getElementById(id).style.display='none';
- let fx='';
- const P=PL.find(p=>t>=p[0]&&t<p[1])||PL[3];
- const k=ease(seg(t,P[0],P[1])), a=P[3], b=P[4];
- let z=lerp(a.z,b.z,k);
- if(P[2]==='p4') z*=1+0.006*Math.sin(Math.PI*seg(t,19.6,21.2)); // breath
- const map=place(P[2],lerp(a.cx,b.cx,k),lerp(a.cy,b.cy,k),z);
- if(P[2]==='p2'){ // phone glow pulses (3 vibrations)
-  const [x,y,sc]=map([355,500]);let on=0;for(const [s,e] of [[5.4,6.1],[6.6,7.3],[7.8,8.5]]) if(t>=s&&t<e) on=1;
-  const j=on?Math.sin(t*95)*3:0;const r=110*sc/S;
-  fx+=`<defs><radialGradient id="g"><stop offset="0" stop-color="#b9d4ff" stop-opacity=".75"/><stop offset="1" stop-color="#b9d4ff" stop-opacity="0"/></radialGradient></defs><circle cx="${x+j}" cy="${y}" r="${r*(on?1.25:.85)}" fill="url(#g)" opacity="${on?.95:.45}"/>`;
- }
- if(P[2]==='p3'){ // fade the bottom edge of the frame into the night background, then rim light shimmer on hair
-  const [,ey]=map([0,1008]);
-  fx+=`<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a1c" stop-opacity="0"/><stop offset="1" stop-color="#0d0a1c" stop-opacity="1"/></linearGradient></defs><rect x="0" y="${ey-320}" width="1080" height="320" fill="url(#fade)"/><rect x="0" y="${ey-1}" width="1080" height="${1925-ey}" fill="#0d0a1c"/>`;
-  const [x,y,sc]=map([330,330]);fx+=`<defs><radialGradient id="rim"><stop offset="0" stop-color="#ffb877" stop-opacity=".35"/><stop offset="1" stop-color="#ffb877" stop-opacity="0"/></radialGradient></defs><ellipse cx="${x}" cy="${y}" rx="${260*sc/S}" ry="${420*sc/S}" fill="url(#rim)" opacity="${.5+.5*Math.sin(t*1.7)}"/>`;
- }
- if(P[2]==='p4'){ for(const [lx,ly,ph,f] of LIGHTS){const [x,y,sc]=map([lx,ly]);const o=Math.max(0,Math.sin(t*f*2+ph));if(o<.55)continue;fx+=`<circle cx="${x}" cy="${y}" r="${3.2*sc/S}" fill="#ffd9a0" opacity="${(o-.55)*1.6}"/>`} }
+ for(const id of 'abcdefgh') document.getElementById(id).style.display='none';
+ const P=SH.find(p=>t>=p[0]&&t<p[1])||SH[SH.length-1];
+ const k=ease(seg(t,P[0],P[1])), A=P[3], B=P[4];
+ let z=lerp(A.z,B.z,k); if(P[1]===24.6) z*=1+0.006*Math.sin(Math.PI*seg(t,21.1,22.6)); // breath at the window
+ const cx=lerp(A.cx,B.cx,k), cy=lerp(A.cy,B.cy,k), K=S*z;
+ const el=document.getElementById(P[2]); el.style.display='block'; el.style.transform=`translate(${540-cx*K}px,${960-cy*K}px) scale(${K})`;
+ const map=p=>[540+(p[0]-cx)*K,960+(p[1]-cy)*K];
+ let fx='<defs><radialGradient id="gl"><stop offset="0" stop-color="#b9d4ff" stop-opacity=".75"/><stop offset="1" stop-color="#b9d4ff" stop-opacity="0"/></radialGradient><radialGradient id="gg"><stop offset="0" stop-color="#7dffa8" stop-opacity=".8"/><stop offset="1" stop-color="#7dffa8" stop-opacity="0"/></radialGradient><radialGradient id="rim"><stop offset="0" stop-color="#ffb877" stop-opacity=".35"/><stop offset="1" stop-color="#ffb877" stop-opacity="0"/></radialGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a1c" stop-opacity="0"/><stop offset="1" stop-color="#0d0a1c" stop-opacity="1"/></linearGradient></defs>';
+ const ex=P[5];
+ if(ex==='buzz'){ const [x,y]=map([1255,548]); const on=(t%0.9)<0.55; const j=on?Math.sin(t*95)*3:0;
+  fx+=`<circle cx="${x+j}" cy="${y}" r="${(on?150:110)*z/1.5}" fill="url(#gl)" opacity="${on?.95:.5}"/>`; }
+ if(ex==='tap'){ const tp=5.35; if(t>=tp){const r=seg(t,tp,tp+.6);const [x,y]=map([1000,682]);
+  fx+=`<circle cx="${x}" cy="${y}" r="${60+r*260}" fill="url(#gg)" opacity="${1-r}"/><circle cx="${x}" cy="${y}" r="${50+r*120}" fill="none" stroke="#c9ffd9" stroke-width="5" opacity="${.8*(1-r)}"/>`} }
+ if(ex==='rim'){ const [x,y]=map([330,330]); fx+=`<ellipse cx="${x}" cy="${y}" rx="${260*z}" ry="${420*z}" fill="url(#rim)" opacity="${.5+.5*Math.sin(t*1.7)}"/>`; }
+ if(ex==='lights'){ for(const [lx,ly,ph,f] of lights(P[2])){const [x,y]=map([lx,ly]);const o=Math.max(0,Math.sin(t*f*2+ph));if(o<.55)continue;fx+=`<circle cx="${x}" cy="${y}" r="${3.2*z}" fill="#ffd9a0" opacity="${(o-.55)*1.6}"/>`} }
+ if(ex==='glow'){ const [x,y]=map([355,500]); fx+=`<circle cx="${x}" cy="${y}" r="${115*z}" fill="url(#gl)" opacity="${.55+.25*Math.sin(t*2.4)}"/>`; }
+ // where the frame does not reach the bottom of the screen, fade it into the night colour
+ const [,by]=map([0,1008]); if(by<1920){fx+=`<rect x="0" y="${by-320}" width="1080" height="320" fill="url(#fade)"/><rect x="0" y="${by-1}" width="1080" height="${1925-by}" fill="#0d0a1c"/>`}
+ const [,ty]=map([0,0]); if(ty>0){fx+=`<rect x="0" y="0" width="1080" height="${ty+1}" fill="#0d0a1c"/>`}
  document.getElementById('fx').innerHTML=fx;
- // dip to black between P1 and P2, fade out before end card
- const dip=t<5?seg(t,4.6,5.0):1-seg(t,5.0,5.4);
- const out=seg(t,27.4,28.0);
- document.getElementById('black').style.opacity=Math.max(t>=4.6&&t<5.4?dip:0,out);
- document.getElementById('end').style.opacity=ease(seg(t,28.1,28.6));
- const f=Math.floor(t*FPS);document.getElementById('grain').style.transform=`translate(${(f*37)%200-100}px,${(f*53)%200-100}px)`;
- const s=SUBS.find(s=>t>=s[0]&&t<s[1]);document.getElementById('sub').innerHTML=s?s[2]:'';
+ // fade to black at the end of the last shot, then the end card
+ document.getElementById('black').style.opacity=seg(t,32.9,33.6);
+ document.getElementById('end').style.opacity=ease(seg(t,33.7,34.2));
+ const fr=Math.floor(t*FPS);document.getElementById('grain').style.transform=`translate(${(fr*37)%200-100}px,${(fr*53)%200-100}px)`;
+ const s=SUBS.find(s=>t>=s[0]&&t<s[1]);document.getElementById('sub').innerHTML=s?`<span>${s[2]}</span>`:'';
 };
 T(0);
 </script></body></html>

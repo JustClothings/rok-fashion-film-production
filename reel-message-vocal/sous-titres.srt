@@ -1,28 +1,43 @@
 1
-00:00:10,000 --> 00:00:11,600
-Hey, c'est moi…
+00:00:06,800 --> 00:00:08,400
+Hey, c'est moi.
 
 2
-00:00:12,100 --> 00:00:14,000
-Je sais qu'il est tard.
+00:00:08,600 --> 00:00:10,700
+Je t'appelle juste pour te rappeler un truc.
 
 3
-00:00:14,300 --> 00:00:16,400
-Je voulais juste te dire un truc.
+00:00:11,000 --> 00:00:12,800
+T'es belle, t'es forte…
 
 4
-00:00:17,000 --> 00:00:19,200
-Arrête de douter de toi.
+00:00:12,900 --> 00:00:14,600
+t'es incroyable.
 
 5
-00:00:20,300 --> 00:00:23,200
-Les belles pièces
-ne perdent jamais leur valeur…
+00:00:15,000 --> 00:00:17,600
+Parfois, on a besoin qu'on nous le redise.
 
 6
-00:00:23,800 --> 00:00:24,800
-Toi non plus.
+00:00:18,000 --> 00:00:20,800
+T'es exactement là où tu dois être.
 
 7
-00:00:25,400 --> 00:00:27,000
-Allez, dors bien. Je t'aime.
+00:00:21,600 --> 00:00:23,000
+Et je suis fière de toi.
+
+8
+00:00:23,200 --> 00:00:24,400
+Vraiment.
+
+9
+00:00:24,800 --> 00:00:27,400
+Comme les belles pièces, ta valeur ne bouge pas.
+
+10
+00:00:27,900 --> 00:00:29,600
+Allez, dors bien.
+
+11
+00:00:29,900 --> 00:00:31,400
+Je t'aime.

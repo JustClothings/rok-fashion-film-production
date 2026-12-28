@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Builds reel-message-vocal.mp4 (9:16, 24 fps, 30 s).
 # Voice: drop the ElevenLabs file as voix.mp3 (or voix.wav) in this folder. It is placed so that it
-# starts at VOICE_START seconds (default 9.7: the breath, the first word "Hey" lands at ~10.0).
+# starts at VOICE_START seconds (default 6.6: the breath, the first word "Hey" lands at ~6.8).
 set -euo pipefail
 cd "$(dirname "$0")"
-VOICE_START=${VOICE_START:-9.7}
+VOICE_START=${VOICE_START:-6.6}
 [ -f sfx.wav ] || python3 sfx.py
 [ -f video.mp4 ] || node render.js
 V=""; for f in voix.wav voix.mp3 voix.m4a; do [ -f "$f" ] && V=$f && break; done
