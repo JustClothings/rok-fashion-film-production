@@ -9,3 +9,5 @@ campaign/out/
 reel-message-vocal/keyframes/
 reel-message-vocal/voix.*
 reel-message-vocal/shots/
+!reel-message-vocal/voix.py
+!reel-message-vocal/voix.md
