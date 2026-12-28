@@ -43,3 +43,19 @@ Si la voix est une voix IA réaliste, active « Contenu généré par IA » sur 
 La voix est placée à 4,1 s, juste après le décroché : « T'es la plus belle » arrive vers 4,3 s. Si le premier mot tombe ailleurs, relance avec un autre départ, par exemple `VOICE_START=3.9 ./build.sh`.
 
 Pour refaire les images, supprime `video.mp4`. Pour refaire les bruitages, supprime `sfx.wav`.
+
+## Voix de synthèse incluse (Piper)
+
+Sans fichier ElevenLabs, la voix est générée en local avec Piper, voix française « siwis » (medium).
+
+```
+pip install piper-tts
+curl -L -o fr_FR-siwis-medium.onnx      https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx
+curl -L -o fr_FR-siwis-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json
+python3 voix.py fr_FR-siwis-medium.onnx   # écrit voix-placee.wav, phrase par phrase sur les sous-titres
+rm -f video.mp4 && ./build.sh             # ou seulement ./build.sh si video.mp4 existe déjà
+```
+
+- Licence : jeu de données SIWIS, CC BY 4.0. Créditer quelque part (légende ou commentaire) : « Voix : Piper / SIWIS (CC BY 4.0) ».
+- Activer l'étiquette « Contenu généré par IA » sur Instagram et TikTok.
+- Pour une voix encore plus naturelle, dépose une voix ElevenLabs en `voix.mp3` et supprime `voix-placee.wav` : `build.sh` la prendra à la place.

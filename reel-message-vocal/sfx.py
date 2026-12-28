@@ -29,13 +29,13 @@ room=lp(noise(D),180)*.03
 city=lp(noise(D),400)*.05+bp(noise(D),600,1500)*.008
 out+=room*(1-gate(18.22,21.42,.15)) + city*gate(18.22,21.42,.15) + lp(noise(D),120)*.02*gate(21.42,36,.1)
 add(bp(noise(1.4),250,900)*np.sin(np.linspace(0,np.pi,int(1.4*SR)))**2,19.9,.05)   # a distant car
-add(mix(tone(2600,.6,9)*.6,tone(3900,.4,12)*.3),0.6,.04)                  # a bottle set down on the vanity
-for k in range(3): add(buzz(.5),0.9+k*.75,.30)                             # the phone vibrates
-add(mix(tone(1900,.05,80),bp(noise(.03),1500,6000)*.4),3.02,.35)          # finger tap on the screen
-add(mix(tone(880,.12,20)*.5,tone(1320,.14,18)*.4),3.12,.18)                # call connects
-add(breath(1.1,400,3000,'in'),20.0,.18); add(breath(1.5,250,1800,'out'),21.0,.15)  # breath at the window
-add(buzz(.35),23.74,.18)                                                    # phone lights up in the dark
-add(mix(tone(1318,1.6,2.5)*.6,tone(1976,1.2,3.5)*.3,tone(2637,.8,5)*.15),34.0,.18)  # end card chime
+add(mix(tone(2600,.5,14)*.5,tone(3900,.3,18)*.25,bp(noise(.04),2000,8000)*.3),0.6,.03)                  # a bottle set down on the vanity
+for k in range(3): add(buzz(.5),0.9+k*.75,.17)                             # the phone vibrates
+add(mix(tone(1900,.05,80),bp(noise(.03),1500,6000)*.4),3.02,.26)          # finger tap on the screen
+add(mix(tone(880,.12,20)*.5,tone(1320,.14,18)*.4),3.12,.16)                # call connects
+add(breath(1.5,250,1800,'out'),21.05,.08)                                   # she breathes out at the window, between two phrases
+d=.9; n=int(d*SR); add(bp(noise(d),900,5000)*np.sin(np.linspace(0,np.pi,n))**3,21.45,.025)  # sheets as she settles
+add(mix(tone(1318,1.6,2.5)*.6,tone(1976,1.2,3.5)*.3,tone(2637,.8,5)*.15),34.6,.22)  # end card chime
 out=np.tanh(out*1.1)*.9; fo=int(.6*SR); out[-fo:]*=np.linspace(1,0,fo)
 sf.write(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sfx.wav'),out.astype(np.float32),SR)
 print('sfx ok',D)
