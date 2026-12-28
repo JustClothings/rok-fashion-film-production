@@ -11,3 +11,5 @@ reel-message-vocal/voix.*
 reel-message-vocal/shots/
 !reel-message-vocal/voix.py
 !reel-message-vocal/voix.md
+reel-message-vocal/takes/
+reel-message-vocal/takes.json

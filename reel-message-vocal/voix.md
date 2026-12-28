@@ -44,18 +44,32 @@ La voix est placée à 4,1 s, juste après le décroché : « T'es la plus belle
 
 Pour refaire les images, supprime `video.mp4`. Pour refaire les bruitages, supprime `sfx.wav`.
 
-## Voix de synthèse incluse (Piper)
+## Voix incluse (Chatterbox Multilingual)
 
-Sans fichier ElevenLabs, la voix est générée en local avec Piper, voix française « siwis » (medium).
+La voix de la vidéo est générée en local avec Chatterbox Multilingual (Resemble AI, licence MIT), en français.
+Le timbre vient d'un court extrait de la voix Piper « siwis » (CC BY 4.0), donné comme référence. Aucune voix d'une personne réelle n'est clonée.
+Chaque passage est généré en 3 prises, transcrites automatiquement (faster-whisper) ; la prise la plus claire est gardée et coupée après son dernier mot.
+
+```
+pip install chatterbox-tts faster-whisper "setuptools<81"     # Python 3.11
+python3 voix.py fr_FR-siwis-medium.onnx                       # extrait de référence (Piper), voir plus bas
+ffmpeg -ss 4.2 -to 14.45 -i voix-placee.wav -ar 24000 -ac 1 ref.wav
+HF_HUB_DISABLE_XET=1 python voix_humaine.py ref.wav            # takes/ + takes.json
+python3 voix_place.py                                          # voix-placee.wav + sous-titres recalés sur la voix
+rm -f video.mp4 && ./build.sh
+```
+
+- Les sous-titres sont recalés sur les mots prononcés.
+- Créditer : « Voix : Chatterbox (Resemble AI) / SIWIS (CC BY 4.0) ». L'audio contient le filigrane inaudible de Resemble AI qui signale une voix générée.
+- Activer l'étiquette « Contenu généré par IA » sur Instagram et TikTok.
+- Musique et sonnerie : originales, générées dans `sfx.py`.
+
+### Extrait de référence (Piper)
 
 ```
 pip install piper-tts
 curl -L -o fr_FR-siwis-medium.onnx      https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx
 curl -L -o fr_FR-siwis-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json
-python3 voix.py fr_FR-siwis-medium.onnx   # écrit voix-placee.wav, phrase par phrase sur les sous-titres
-rm -f video.mp4 && ./build.sh             # ou seulement ./build.sh si video.mp4 existe déjà
 ```
 
-- Licence : jeu de données SIWIS, CC BY 4.0. Créditer quelque part (légende ou commentaire) : « Voix : Piper / SIWIS (CC BY 4.0) ».
-- Activer l'étiquette « Contenu généré par IA » sur Instagram et TikTok.
-- Pour une voix encore plus naturelle, dépose une voix ElevenLabs en `voix.mp3` et supprime `voix-placee.wav` : `build.sh` la prendra à la place.
+Pour une voix de studio, dépose une voix ElevenLabs en `voix.mp3` et supprime `voix-placee.wav` : `build.sh` la prendra à la place.
