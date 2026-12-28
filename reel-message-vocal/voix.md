@@ -7,7 +7,7 @@ Elle décroche à 3 s : c'est sa meilleure amie (« bestie ») en direct. Le ryt
 Version pour ElevenLabs (les balises `<break>` créent les pauses) :
 
 ```
-T'es la plus belle, <break time="0.1s"/> incroyable, capable, une personne forte. <break time="0.2s"/> Et… je voulais juste te le rappeler. <break time="0.5s"/> Parce que parfois, on a besoin qu'on nous le redise. <break time="0.4s"/> T'es là pour une raison. <break time="0.8s"/> T'es exactement là où tu dois être. <break time="0.7s"/> Et tu vas y arriver. <break time="1.0s"/> Je t'aime, et je suis fière de toi. <break time="0.3s"/> T'as tellement de valeur. <break time="0.6s"/> Comme les belles pièces, elle ne bouge pas. <break time="0.8s"/> Continue, <break time="0.2s"/> continue de briller. <break time="0.3s"/> Et n'oublie pas : tu vas y arriver.
+T'es la plus belle, <break time="0.1s"/> incroyable, capable, une personne forte. <break time="0.2s"/> Et… je voulais juste te le rappeler. <break time="0.5s"/> Parce que parfois, on a besoin qu'on nous le redise. <break time="0.4s"/> T'es là pour une raison. <break time="0.8s"/> T'es exactement là où tu dois être. <break time="0.7s"/> Et tu vas y arriver. <break time="1.0s"/> Je t'aime, et je suis fière de toi. <break time="0.3s"/> Et tu comptes vraiment. <break time="0.6s"/> Le monde est plus beau parce que t'es là. <break time="0.8s"/> Continue, <break time="0.2s"/> continue de briller. <break time="0.3s"/> Et n'oublie pas : tu vas y arriver.
 ```
 
 ## Direction de voix

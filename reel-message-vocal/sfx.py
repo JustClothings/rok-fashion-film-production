@@ -34,7 +34,6 @@ for k in range(3): add(buzz(.5),0.9+k*.75,.30)                             # the
 add(mix(tone(1900,.05,80),bp(noise(.03),1500,6000)*.4),3.02,.35)          # finger tap on the screen
 add(mix(tone(880,.12,20)*.5,tone(1320,.14,18)*.4),3.12,.18)                # call connects
 add(breath(1.1,400,3000,'in'),20.0,.18); add(breath(1.5,250,1800,'out'),21.0,.15)  # breath at the window
-add(mix(tone(3200,.08,150)*.6,bp(noise(.02),1500,7000)*.6,tone(700,.08,60)*.3),23.05,.4)  # lamp switch click
 add(buzz(.35),23.74,.18)                                                    # phone lights up in the dark
 add(mix(tone(1318,1.6,2.5)*.6,tone(1976,1.2,3.5)*.3,tone(2637,.8,5)*.15),34.0,.18)  # end card chime
 out=np.tanh(out*1.1)*.9; fo=int(.6*SR); out[-fo:]*=np.linspace(1,0,fo)
