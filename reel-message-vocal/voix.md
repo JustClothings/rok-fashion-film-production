@@ -32,3 +32,13 @@ Une fois la voix enregistrée, applique :
 ## À cocher à la publication
 
 Si la voix est une voix IA réaliste, active « Contenu généré par IA » sur Instagram et TikTok.
+
+## Monter la vidéo
+
+1. Dépose les 4 images dans `keyframes/` : `p1-coiffeuse.jpg`, `p2-lit.jpg`, `p3-visage.jpg`, `p4-fenetre.jpg`.
+2. Dépose la voix ElevenLabs dans ce dossier sous le nom `voix.mp3` (ou `.wav`, `.m4a`).
+3. Lance `./build.sh`. La vidéo sort dans `reel-message-vocal.mp4`.
+
+La voix est placée à 9,7 s : sa respiration commence là, et « Hey » arrive vers 10 s. Si le premier mot tombe ailleurs, relance avec un autre départ, par exemple `VOICE_START=9.5 ./build.sh`.
+
+Pour refaire les images, supprime `video.mp4`. Pour refaire les bruitages, supprime `sfx.wav`.

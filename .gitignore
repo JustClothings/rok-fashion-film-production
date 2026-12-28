@@ -6,3 +6,6 @@ node_modules/
 .env
 campaign/photos/
 campaign/out/
+reel-message-vocal/keyframes/
+reel-message-vocal/voix.*
+reel-message-vocal/shots/
