@@ -1,43 +1,87 @@
 1
-00:00:06,800 --> 00:00:08,400
-Hey, c'est moi.
+00:00:04,330 --> 00:00:05,900
+t'es la plus belle,
 
 2
-00:00:08,600 --> 00:00:10,700
-Je t'appelle juste pour te rappeler un truc.
+00:00:05,930 --> 00:00:06,700
+incroyable,
 
 3
-00:00:11,000 --> 00:00:12,800
-T'es belle, t'es forte…
+00:00:06,700 --> 00:00:07,500
+capable,
 
 4
-00:00:12,900 --> 00:00:14,600
-t'es incroyable.
+00:00:07,500 --> 00:00:08,720
+une personne forte.
 
 5
-00:00:15,000 --> 00:00:17,600
-Parfois, on a besoin qu'on nous le redise.
+00:00:08,830 --> 00:00:09,400
+et
 
 6
-00:00:18,000 --> 00:00:20,800
-T'es exactement là où tu dois être.
+00:00:09,530 --> 00:00:10,270
+je voulais juste
 
 7
-00:00:21,600 --> 00:00:23,000
-Et je suis fière de toi.
+00:00:10,270 --> 00:00:11,300
+te le rappeler
 
 8
-00:00:23,200 --> 00:00:24,400
-Vraiment.
+00:00:11,800 --> 00:00:12,630
+parce que parfois
 
 9
-00:00:24,800 --> 00:00:27,400
-Comme les belles pièces, ta valeur ne bouge pas.
+00:00:12,630 --> 00:00:14,100
+on a besoin qu'on nous le redise.
 
 10
-00:00:27,900 --> 00:00:29,600
-Allez, dors bien.
+00:00:14,530 --> 00:00:16,200
+t'es là pour une raison.
 
 11
-00:00:29,900 --> 00:00:31,400
-Je t'aime.
+00:00:16,970 --> 00:00:17,670
+t'es exactement
+
+12
+00:00:17,670 --> 00:00:18,970
+là où tu dois être
+
+13
+00:00:19,700 --> 00:00:21,100
+et tu vas y arriver
+
+14
+00:00:22,230 --> 00:00:23,070
+je t'aime,
+
+15
+00:00:23,100 --> 00:00:24,300
+et je suis fière de toi,
+
+16
+00:00:24,570 --> 00:00:25,900
+t'as tellement de valeur,
+
+17
+00:00:26,500 --> 00:00:27,300
+comme les belles pièces,
+
+18
+00:00:27,300 --> 00:00:28,800
+elle ne bouge pas.
+
+19
+00:00:29,570 --> 00:00:30,500
+continue,
+
+20
+00:00:30,700 --> 00:00:31,570
+continue de briller
+
+21
+00:00:31,930 --> 00:00:32,730
+et n'oublie pas :
+
+22
+00:00:32,830 --> 00:00:33,730
+tu vas y arriver

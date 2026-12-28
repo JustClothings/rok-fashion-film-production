@@ -1,29 +1,28 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Appel de nuit — montage 9:16</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Appel de nuit — montage 16:9</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
-#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d0a1c}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#v{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0d0a1c}
 canvas{position:absolute;left:0;top:0}
 #grain{position:absolute;inset:-200px;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(5,0,12,.5) 100%)}
 #black{position:absolute;inset:0;background:#000;opacity:0}
-#sub{position:absolute;left:90px;right:90px;bottom:500px;text-align:center;text-wrap:balance;font-family:Inter,sans-serif;font-weight:600;font-size:54px;line-height:1.22;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
-#sub span{background:rgba(10,6,16,.5);padding:4px 16px 8px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#sub{position:absolute;left:200px;right:200px;bottom:50px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:37px;line-height:1.2;color:#f7e15c;letter-spacing:.005em;-webkit-text-stroke:5px rgba(12,8,6,.85);paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.55)}
 #end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;font-family:Inter,sans-serif}
-#end .logo{font-weight:900;font-size:190px;letter-spacing:.12em;background:linear-gradient(180deg,#fff 0%,#c9ced8 45%,#7d8594 50%,#e9edf3 72%,#9aa1ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#end .logo{font-weight:900;font-size:170px;letter-spacing:.12em;background:linear-gradient(180deg,#fff 0%,#c9ced8 45%,#7d8594 50%,#e9edf3 72%,#9aa1ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #end .l2{font-family:Caladea,serif;font-style:italic;color:#f3e6d3;font-size:54px;margin-top:10px}
 #end .cta{margin-top:60px;padding:16px 40px;border-radius:60px;background:linear-gradient(180deg,#fff,#c9ced8 50%,#e9edf3);color:#3a0617;font-weight:900;font-size:38px}
 </style></head><body><div id="v">
-<canvas id="gl" width="1080" height="1920"></canvas><canvas id="ov" width="1080" height="1920"></canvas>
+<canvas id="gl" width="1920" height="1080"></canvas><canvas id="ov" width="1920" height="1080"></canvas>
 <div id="grain"></div><div id="vig"></div><div id="black"></div><div id="sub"></div>
 <div id="end"><div class="logo">RÖK</div><div class="l2">Les belles pièces gardent leur valeur.</div><div class="cta">Lien en bio</div></div>
 </div>
 <script>
-const FPS=24; window.FPS=FPS; window.DURATION=35.5;
+const FPS=24; window.FPS=FPS; window.DURATION=36; window.W=1920; window.H=1080;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a));
 const ease=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}, lerp=(a,b,k)=>a+(b-a)*k;
-const IW=1792, IH=1008, S=1920/IH;
+const IW=1792, IH=1008, S=1080/IH, CX=960, CY=540;
 const SRC={a:'a-coiffeuse-dos.jpg',b:'b-appel.jpg',c:'c-miroir.jpg',d:'d-fenetre-sac.jpg',e:'p4-fenetre.jpg',f:'p2-lit.jpg',g:'p1-coiffeuse.jpg',h:'p3-visage.jpg'};
 
 /* ---- the character's features in each image (source px) ---- */
@@ -40,43 +39,45 @@ const breathe=(x,y,r,amp,f,ph=0)=>({x,y,r,mode:1,fn:t=>[amp*(.5+.5*Math.sin(2*Ma
 const MOTION={
  a:[sway(900,330,150,5,1.5,.45),sway(820,260,90,3,1,.5,1),breathe(900,520,230,.008,.24),{x:690,y:410,r:55,mode:0,fn:t=>[-7*ease(seg(t,.3,1.3)),3*ease(seg(t,.3,1.3))]}],
  b:[{x:600,y:760,r:320,mode:0,fn:t=>[1.2*Math.sin(t*3.1),1*Math.sin(t*2.3+1)]},
-    {x:915,y:607,r:85,mode:0,fn:t=>{const p=seg(t,4.75,4.92)-seg(t,5.05,5.3);return [9*p,7*p]}}],   // finger presses the button
+    {x:915,y:607,r:85,mode:0,fn:t=>{const p=seg(t,2.85,3.02)-seg(t,3.15,3.4);return [9*p,7*p]}}],   // finger presses the button
  c:[sway(520,360,170,4,1.5,.4),sway(1085,330,90,3,1,.55,2),sway(1345,330,90,3,1,.5,1),breathe(1190,560,170,.007,.26)],
  d:[sway(860,300,90,3,1,.5),sway(1010,280,90,3,1,.45,2),breathe(930,430,130,.008,.25)],
- e:[sway(1060,330,170,4,1.5,.4),{x:1060,y:640,r:280,mode:1,fn:t=>[.012*Math.sin(Math.PI*seg(t,21.1,22.6))+.004*(.5+.5*Math.sin(t*1.6)),0]}],
+ e:[sway(1060,330,170,4,1.5,.4),{x:1060,y:640,r:280,mode:1,fn:t=>[.012*Math.sin(Math.PI*seg(t,20.0,21.3))+.004*(.5+.5*Math.sin(t*1.6)),0]}],
  f:[breathe(640,520,230,.009,.22),sway(560,330,90,1.5,1,.3)],
  g:[sway(560,250,140,3,1,.45),sway(1360,300,90,3,1,.5,1),breathe(1240,560,160,.006,.25)],
  h:[sway(1330,500,170,6,2,.35),sway(900,250,160,3,2,.3,1)],
 };
-/* ---- shot list in story order: [start,end,img,from{cx,cy,z},to{cx,cy,z},blinkTimes,extra] ---- */
+/* ---- shot list, cut on the reference's cut points: [start,end,img,from{cx,cy,z},to{cx,cy,z},blinkTimes,extra,tint] ---- */
+const WARM=[1.16,1.0,.84], NIGHT=[.74,.78,.95], BED=[.92,.92,1];
 const SH=[
- [0.0, 1.8,'a',{cx:896,cy:504,z:1.00},{cx:896,cy:495,z:1.04},[],''],                  // she gets ready at the vanity
- [1.8, 3.2,'a',{cx:1270,cy:520,z:1.50},{cx:1280,cy:525,z:1.60},[],'buzz'],             // the phone lights up
- [3.2, 5.6,'b',{cx:1240,cy:504,z:1.00},{cx:1010,cy:504,z:1.04},[],'tap'],              // "bestie ♥" — she answers
- [5.6, 8.5,'c',{cx:1150,cy:504,z:1.00},{cx:1170,cy:482,z:1.06},[6.9,8.05],''],         // in the mirror: "Hey, c'est moi."
- [8.5,10.85,'c',{cx:1215,cy:300,z:1.70},{cx:1215,cy:300,z:1.78},[9.7],''],            // punch-in on her face
- [10.85,12.85,'g',{cx:700,cy:504,z:1.02},{cx:880,cy:500,z:1.06},[11.9],''],            // profile and reflection
- [12.85,14.8,'h',{cx:1030,cy:690,z:1.00},{cx:1060,cy:684,z:1.05},[13.5,14.35],'rim'],  // close-up, listening
- [14.8,17.8,'g',{cx:1240,cy:290,z:1.75},{cx:1240,cy:280,z:1.85},[15.6,17.0],''],       // her face in the mirror
- [17.8,20.9,'d',{cx:900,cy:504,z:1.00},{cx:900,cy:482,z:1.05},[18.5,20.2],'lights'],  // at the window, the bag on her shoulder
- [20.9,24.6,'e',{cx:1060,cy:504,z:1.07},{cx:1060,cy:504,z:1.00},[],'lights'],          // the city, a deep breath
- [24.6,27.6,'c',{cx:1060,cy:600,z:1.25},{cx:1260,cy:600,z:1.25},[25.9],''],            // the bag on the vanity
- [27.6,29.75,'f',{cx:470,cy:504,z:1.00},{cx:470,cy:480,z:1.06},[],'glow'],             // asleep, the phone still lit
- [29.75,33.6,'f',{cx:620,cy:336,z:1.50},{cx:620,cy:336,z:1.66},[],''],                 // her sleeping face
+ [0.00, 1.62,'a',{cx:896,cy:504,z:1.02},{cx:896,cy:500,z:1.05},[],'',null],               // vanity from behind
+ [1.62, 2.52,'g',{cx:790,cy:330,z:1.95},{cx:780,cy:330,z:2.02},[2.05],'',null],            // her profile
+ [2.52, 4.02,'b',{cx:960,cy:520,z:1.05},{cx:930,cy:520,z:1.09},[],'tap',null],             // she answers
+ [4.02, 6.92,'g',{cx:896,cy:504,z:1.02},{cx:930,cy:500,z:1.06},[4.9,6.3],'',null],          // over her shoulder, the mirror
+ [6.92,10.48,'c',{cx:896,cy:470,z:1.10},{cx:896,cy:504,z:1.03},[7.7,9.6],'',null],          // front, the Fendi
+ [10.48,13.28,'h',{cx:896,cy:504,z:1.02},{cx:930,cy:500,z:1.07},[11.5,12.9],'rim',null],   // close-up
+ [13.28,18.22,'g',{cx:1240,cy:330,z:1.62},{cx:1240,cy:320,z:1.78},[14.2,15.9,17.4],'',null],// her face in the mirror
+ [18.22,19.82,'d',{cx:896,cy:504,z:1.02},{cx:900,cy:490,z:1.06},[19.1],'lights',null],     // standing, bag on her shoulder
+ [19.82,21.42,'e',{cx:896,cy:504,z:1.07},{cx:896,cy:504,z:1.02},[],'lights',null],          // the window
+ [21.42,23.05,'f',{cx:896,cy:504,z:1.02},{cx:880,cy:500,z:1.05},[],'lamp',WARM],            // in bed, lamp on
+ [23.05,23.72,'f',{cx:700,cy:480,z:1.30},{cx:700,cy:480,z:1.32},[],'',NIGHT],               // click — lamp off
+ [23.72,24.32,'f',{cx:700,cy:480,z:1.32},{cx:700,cy:480,z:1.34},[],'wake',NIGHT],           // the phone lights up
+ [24.32,29.35,'f',{cx:760,cy:500,z:1.10},{cx:700,cy:480,z:1.24},[],'glow',BED],            // asleep
+ [29.35,33.80,'f',{cx:640,cy:330,z:2.05},{cx:640,cy:330,z:2.20},[],'',BED],                // her sleeping face
 ];
-const SUBS=[[6.8,8.4,"Hey, c'est moi."],[8.6,10.7,"Je t'appelle juste pour te rappeler un truc."],[11.0,12.8,"T'es belle, t'es forte…"],[12.9,14.6,"t'es incroyable."],[15.0,17.6,"Parfois, on a besoin qu'on nous le redise."],[18.0,20.8,"T'es exactement là où tu dois être."],[21.6,23.0,"Et je suis fière de toi."],[23.2,24.4,"Vraiment."],[24.8,27.4,"Comme les belles pièces, ta valeur ne bouge pas."],[27.9,29.6,"Allez, dors bien."],[29.9,31.4,"Je t'aime."]];
+const SUBS=[[4.33,5.90,"t'es la plus belle,"],[5.93,6.70,"incroyable,"],[6.70,7.50,"capable,"],[7.50,8.72,"une personne forte."],[8.83,9.40,"et"],[9.53,10.27,"je voulais juste"],[10.27,11.30,"te le rappeler"],[11.80,12.63,"parce que parfois"],[12.63,14.10,"on a besoin qu'on nous le redise."],[14.53,16.20,"t'es là pour une raison."],[16.97,17.67,"t'es exactement"],[17.67,18.97,"là où tu dois être"],[19.70,21.10,"et tu vas y arriver"],[22.23,23.07,"je t'aime,"],[23.10,24.30,"et je suis fière de toi,"],[24.57,25.90,"t'as tellement de valeur,"],[26.50,27.30,"comme les belles pièces,"],[27.30,28.80,"elle ne bouge pas."],[29.57,30.50,"continue,"],[30.70,31.57,"continue de briller"],[31.93,32.73,"et n'oublie pas :"],[32.83,33.73,"tu vas y arriver"]];
 
 /* ---- WebGL: camera + soft local warps ---- */
 const cv=document.getElementById('gl'), gl=cv.getContext('webgl',{preserveDrawingBuffer:true});
 const VS=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
-const FS=`precision highp float;uniform sampler2D tex;uniform vec3 cam;uniform float rot;uniform vec4 B[6];uniform vec2 D[6];uniform int n;
-void main(){vec2 s=vec2(gl_FragCoord.x,1920.-gl_FragCoord.y)-vec2(540.,960.);float c=cos(rot),si=sin(rot);s=vec2(c*s.x-si*s.y,si*s.x+c*s.y);
+const FS=`precision highp float;uniform sampler2D tex;uniform vec3 cam;uniform float rot;uniform vec4 B[6];uniform vec2 D[6];uniform int n;uniform vec3 tint;
+void main(){vec2 s=vec2(gl_FragCoord.x,1080.-gl_FragCoord.y)-vec2(960.,540.);float c=cos(rot),si=sin(rot);s=vec2(c*s.x-si*s.y,si*s.x+c*s.y);
  vec2 q=cam.xy+s/cam.z;
  for(int i=0;i<6;i++){if(i>=n)break;vec2 d=q-B[i].xy;float w=exp(-dot(d,d)/(B[i].z*B[i].z));
   if(B[i].w<.5) q-=D[i]*w; else q-=d*D[i].x*w;}
  vec2 uv=q/vec2(${IW}.,${IH}.);
  if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.){gl_FragColor=vec4(.051,.039,.11,1.);return;}
- gl_FragColor=texture2D(tex,uv);}`;
+ gl_FragColor=vec4(texture2D(tex,uv).rgb*tint,1.);}`;
 function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
@@ -114,26 +115,26 @@ window.T=function(t){
  // slight hand-held drift, as if filmed
  const dx=1.6*Math.sin(t*.9)+0.8*Math.sin(t*2.3), dy=1.2*Math.sin(t*.7+1), rot=0.0016*Math.sin(t*.6);
  const cx=lerp(A.cx,B.cx,k)+dx/(S*z), cy=lerp(A.cy,B.cy,k)+dy/(S*z), K=S*z;
- gl.bindTexture(gl.TEXTURE_2D,TEX[img]);gl.uniform3f(U('cam'),cx,cy,K);gl.uniform1f(U('rot'),rot);
+ gl.bindTexture(gl.TEXTURE_2D,TEX[img]);gl.uniform3f(U('cam'),cx,cy,K);const tn=P[7]||[1,1,1];gl.uniform3f(U('tint'),tn[0],tn[1],tn[2]);gl.uniform1f(U('rot'),rot);
  const M=MOTION[img]||[];const bv=new Float32Array(24),dv=new Float32Array(12);
  M.slice(0,6).forEach((m,i)=>{bv.set([m.x,m.y,m.r,m.mode],i*4);dv.set(m.fn(t),i*2)});
  gl.uniform4fv(U('B'),bv);gl.uniform2fv(U('D'),dv);gl.uniform1i(U('n'),Math.min(6,M.length));
- gl.viewport(0,0,1080,1920);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- const map=p=>[540+(p[0]-cx)*K,960+(p[1]-cy)*K];
- ov.clearRect(0,0,1080,1920);
+ gl.viewport(0,0,1920,1080);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ const map=p=>[CX+(p[0]-cx)*K,CY+(p[1]-cy)*K];
+ ov.clearRect(0,0,1920,1080);
  const c=lidAmount(t,P[5]); if(c>0&&EYES[img]) for(const e of EYES[img]) drawLid(img,e,c,map,K);
  const ex=P[6];
  if(ex==='buzz'){const on=(t%0.9)<0.55;const [x,y]=map([1255,548]);glow(x+(on?Math.sin(t*95)*3:0),y,(on?150:110)*z/1.5,'rgba(185,212,255,A)',on?.85:.4)}
- if(ex==='tap'&&t>=4.9){const r=seg(t,4.9,5.5);const [x,y]=map([1000,682]);glow(x,y,60+r*260,'rgba(125,255,168,A)',.8*(1-r));ov.strokeStyle=`rgba(201,255,217,${.8*(1-r)})`;ov.lineWidth=5;ov.beginPath();ov.arc(x,y,50+r*120,0,7);ov.stroke()}
+ if(ex==='tap'&&t>=3.0){const r=seg(t,3.0,3.6);const [x,y]=map([1000,682]);glow(x,y,60+r*260,'rgba(125,255,168,A)',.8*(1-r));ov.strokeStyle=`rgba(201,255,217,${.8*(1-r)})`;ov.lineWidth=5;ov.beginPath();ov.arc(x,y,50+r*120,0,7);ov.stroke()}
  if(ex==='rim'){const [x,y]=map([330,330]);glow(x,y,330*z,'rgba(255,184,119,A)',.18+.12*Math.sin(t*1.7))}
  if(ex==='lights'){for(const [lx,ly,ph,f] of lights(img)){const [x,y]=map([lx,ly]);const o=Math.max(0,Math.sin(t*f*2+ph));if(o<.55)continue;ov.fillStyle=`rgba(255,217,160,${(o-.55)*1.6})`;ov.beginPath();ov.arc(x,y,3.2*z,0,7);ov.fill()}}
- if(ex==='glow'){const [x,y]=map([355,500]);glow(x,y,115*z,'rgba(185,212,255,A)',.5+.25*Math.sin(t*2.4))}
- // where the frame does not reach the bottom of the screen, fade it into the night colour
- const [,by]=map([0,IH]);if(by<1920){const g=ov.createLinearGradient(0,by-320,0,by);g.addColorStop(0,'rgba(13,10,28,0)');g.addColorStop(1,'rgba(13,10,28,1)');ov.fillStyle=g;ov.fillRect(0,by-320,1080,320);ov.fillStyle='#0d0a1c';ov.fillRect(0,by-1,1080,1925-by)}
- document.getElementById('black').style.opacity=seg(t,32.9,33.6);
- document.getElementById('end').style.opacity=ease(seg(t,33.7,34.2));
+ if(ex==='lamp'){const [x,y]=map([90,120]);ov.globalCompositeOperation='lighter';glow(x,y,1100*z,'rgba(255,150,70,A)',.22+.02*Math.sin(t*9));glow(x,y,260*z,'rgba(255,200,140,A)',.35);ov.globalCompositeOperation='source-over'}
+ if(ex==='wake'){const [x,y]=map([340,500]);glow(x,y,160*z,'rgba(185,212,255,A)',.9*ease(seg(t,23.72,23.95)))}
+ if(ex==='glow'){const [x,y]=map([340,500]);glow(x,y,150*z,'rgba(185,212,255,A)',.45+.2*Math.sin(t*2.4))}
+ document.getElementById('black').style.opacity=seg(t,33.75,33.85);
+ document.getElementById('end').style.opacity=ease(seg(t,34.0,34.5));
  const fr=Math.floor(t*FPS);document.getElementById('grain').style.transform=`translate(${(fr*37)%200-100}px,${(fr*53)%200-100}px)`;
- const s=SUBS.find(s=>t>=s[0]&&t<s[1]);document.getElementById('sub').innerHTML=s?`<span>${s[2]}</span>`:'';
+ const s=SUBS.find(s=>t>=s[0]&&t<s[1]);document.getElementById('sub').textContent=s?s[2]:'';
 };
 window.READY=loadAll().then(()=>{T(0);return true});
 </script></body></html>

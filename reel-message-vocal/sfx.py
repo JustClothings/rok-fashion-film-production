@@ -1,7 +1,7 @@
 # Synthesized sound bed for the night-call reel (no voice): writes sfx.wav next to this file.
 import os, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR=48000; D=35.5; out=np.zeros(int(SR*D)); rng=np.random.default_rng(11)
+SR=48000; D=36.0; out=np.zeros(int(SR*D)); rng=np.random.default_rng(11)
 def add(x,t,g=1.0):
     i=int(t*SR); n=min(len(x),len(out)-i); out[i:i+n]+=x[:n]*g
 def bp(x,lo,hi): return sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),x)
@@ -27,15 +27,16 @@ tt=np.arange(len(out))/SR
 def gate(a,b,f=.5): return np.clip((tt-a)/f,0,1)*np.clip((b-tt)/f,0,1)
 room=lp(noise(D),180)*.03
 city=lp(noise(D),400)*.05+bp(noise(D),600,1500)*.008
-out+=room*(1-gate(17.8,24.6)) + city*gate(17.8,24.6) + lp(noise(D),120)*.02*gate(27.6,35.5)
-for t0 in (19.0,22.4): d=2.4; n=int(d*SR); add(bp(noise(d),250,900)*np.sin(np.linspace(0,np.pi,n))**2,t0,.05)  # distant cars
-add(mix(tone(2600,.6,9)*.6,tone(3900,.4,12)*.3),1.0,.04)          # a bottle set down on the vanity
-for k in range(2): add(buzz(.55),1.8+k*.9,.34)                     # matches the glow pulses (t % 0.9 < 0.55)
-add(mix(tone(1900,.05,80),bp(noise(.03),1500,6000)*.4),4.9,.35)  # finger tap on the screen
-add(mix(tone(880,.12,20)*.5,tone(1320,.14,18)*.4),5.0,.18)        # call connects
-add(breath(1.3,400,3000,'in'),21.1,.2); add(breath(1.8,250,1800,'out'),22.6,.17)  # deep breath at the window
-d=.7; n=int(d*SR); add(bp(noise(d),300,2500)*np.sin(np.linspace(0,np.pi,n))**2,27.45,.04)  # soft cut into the bedroom
-add(mix(tone(1318,1.6,2.5)*.6,tone(1976,1.2,3.5)*.3,tone(2637,.8,5)*.15),33.7,.18)  # end card chime
+out+=room*(1-gate(18.22,21.42,.15)) + city*gate(18.22,21.42,.15) + lp(noise(D),120)*.02*gate(21.42,36,.1)
+add(bp(noise(1.4),250,900)*np.sin(np.linspace(0,np.pi,int(1.4*SR)))**2,19.9,.05)   # a distant car
+add(mix(tone(2600,.6,9)*.6,tone(3900,.4,12)*.3),0.6,.04)                  # a bottle set down on the vanity
+for k in range(3): add(buzz(.5),0.9+k*.75,.30)                             # the phone vibrates
+add(mix(tone(1900,.05,80),bp(noise(.03),1500,6000)*.4),3.02,.35)          # finger tap on the screen
+add(mix(tone(880,.12,20)*.5,tone(1320,.14,18)*.4),3.12,.18)                # call connects
+add(breath(1.1,400,3000,'in'),20.0,.18); add(breath(1.5,250,1800,'out'),21.0,.15)  # breath at the window
+add(mix(tone(3200,.08,150)*.6,bp(noise(.02),1500,7000)*.6,tone(700,.08,60)*.3),23.05,.4)  # lamp switch click
+add(buzz(.35),23.74,.18)                                                    # phone lights up in the dark
+add(mix(tone(1318,1.6,2.5)*.6,tone(1976,1.2,3.5)*.3,tone(2637,.8,5)*.15),34.0,.18)  # end card chime
 out=np.tanh(out*1.1)*.9; fo=int(.6*SR); out[-fo:]*=np.linspace(1,0,fo)
 sf.write(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sfx.wav'),out.astype(np.float32),SR)
 print('sfx ok',D)

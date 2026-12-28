@@ -1,13 +1,13 @@
 # Message vocal — texte et direction de voix
 
-## Texte (≈ 25 s de voix, de 00:00:06,6 à 00:00:31,4)
+## Texte (≈ 29 s de voix, de 00:00:04,3 à 00:00:33,7)
 
-Elle décroche : c'est un appel en direct de sa meilleure amie (« bestie »), pas un répondeur.
+Elle décroche à 3 s : c'est sa meilleure amie (« bestie ») en direct. Le rythme suit la référence : des mots courts, beaucoup de petites pauses.
 
 Version pour ElevenLabs (les balises `<break>` créent les pauses) :
 
 ```
-Hey, c'est moi. <break time="0.2s"/> Je t'appelle juste pour te rappeler un truc. <break time="0.3s"/> T'es belle, t'es forte… t'es incroyable. <break time="0.4s"/> Parfois, on a besoin qu'on nous le redise. <break time="0.4s"/> T'es exactement là où tu dois être. <break time="0.8s"/> Et je suis fière de toi. <break time="0.2s"/> Vraiment. <break time="0.4s"/> Comme les belles pièces, ta valeur ne bouge pas. <break time="0.5s"/> Allez, dors bien. <break time="0.3s"/> Je t'aime.
+T'es la plus belle, <break time="0.1s"/> incroyable, capable, une personne forte. <break time="0.2s"/> Et… je voulais juste te le rappeler. <break time="0.5s"/> Parce que parfois, on a besoin qu'on nous le redise. <break time="0.4s"/> T'es là pour une raison. <break time="0.8s"/> T'es exactement là où tu dois être. <break time="0.7s"/> Et tu vas y arriver. <break time="1.0s"/> Je t'aime, et je suis fière de toi. <break time="0.3s"/> T'as tellement de valeur. <break time="0.6s"/> Comme les belles pièces, elle ne bouge pas. <break time="0.8s"/> Continue, <break time="0.2s"/> continue de briller. <break time="0.3s"/> Et n'oublie pas : tu vas y arriver.
 ```
 
 ## Direction de voix
@@ -15,7 +15,7 @@ Hey, c'est moi. <break time="0.2s"/> Je t'appelle juste pour te rappeler un truc
 - Femme, 25–35 ans, française, timbre chaud et un peu grave.
 - Ton intime, comme une amie proche qui parle doucement la nuit : sourire dans la voix, pas de jeu dramatique.
 - Débit lent, un peu plus lent sur « Toi non plus. ».
-- Respirations audibles avant « Hey » et avant « Comme les belles pièces ».
+- Respirations audibles avant « T'es la plus belle » et avant « Je t'aime ».
 
 Réglages ElevenLabs (modèle multilingue) : stabilité 40–50 %, similarité 75 %, style 10–20 %.
 
@@ -40,6 +40,6 @@ Si la voix est une voix IA réaliste, active « Contenu généré par IA » sur 
 2. Dépose la voix ElevenLabs dans ce dossier sous le nom `voix.mp3` (ou `.wav`, `.m4a`).
 3. Lance `./build.sh`. La vidéo sort dans `reel-message-vocal.mp4`.
 
-La voix est placée à 6,6 s, juste après le décroché : sa respiration commence là, et « Hey » arrive vers 6,8 s. Si le premier mot tombe ailleurs, relance avec un autre départ, par exemple `VOICE_START=6.4 ./build.sh`.
+La voix est placée à 4,1 s, juste après le décroché : « T'es la plus belle » arrive vers 4,3 s. Si le premier mot tombe ailleurs, relance avec un autre départ, par exemple `VOICE_START=3.9 ./build.sh`.
 
 Pour refaire les images, supprime `video.mp4`. Pour refaire les bruitages, supprime `sfx.wav`.
