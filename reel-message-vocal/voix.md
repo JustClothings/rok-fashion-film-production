@@ -53,8 +53,9 @@ Chaque passage est généré en 3 prises, transcrites automatiquement (faster-wh
 ```
 pip install chatterbox-tts faster-whisper "setuptools<81"     # Python 3.11
 python3 voix.py fr_FR-siwis-medium.onnx                       # extrait de référence (Piper), voir plus bas
-ffmpeg -ss 4.2 -to 14.45 -i voix-placee.wav -ar 24000 -ac 1 ref.wav
-HF_HUB_DISABLE_XET=1 python voix_humaine.py ref.wav            # takes/ + takes.json
+# référence plus grave et plus chaude (~175 Hz, comme le style visé) : Siwis abaissé de ~2,4 demi-tons
+ffmpeg -ss 4.2 -to 14.45 -i voix-placee.wav -af "rubberband=pitch=0.87:formant=shifted" -ar 24000 -ac 1 ref.wav
+HF_HUB_DISABLE_XET=1 TAKES=3 EXAG=0.65 CFG=0.3 python voix_humaine.py ref.wav   # takes/ + takes.json
 python3 voix_place.py                                          # voix-placee.wav + sous-titres recalés sur la voix
 rm -f video.mp4 && ./build.sh
 ```

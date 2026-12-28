@@ -22,7 +22,7 @@ for i,(a,b,txt) in enumerate(P):
     best=None
     for k in range(TAKES):
         torch.manual_seed(100*i+k)
-        w=tts.generate(txt,language_id="fr",audio_prompt_path=REF,exaggeration=0.5,cfg_weight=0.35,temperature=0.8)
+        w=tts.generate(txt,language_id="fr",audio_prompt_path=REF,exaggeration=float(os.environ.get('EXAG','0.5')),cfg_weight=float(os.environ.get('CFG','0.35')),temperature=0.8)
         f=os.path.join(OUT,f'p{i+1}_t{k+1}.wav'); ta.save(f,w,tts.sr)
         segs,_=asr.transcribe(f,language="fr",word_timestamps=True); segs=list(segs)
         words=[x for s in segs for x in s.words]; heard=' '.join(s.text.strip() for s in segs)
