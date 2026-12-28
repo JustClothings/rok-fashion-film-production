@@ -1,0 +1,6 @@
+# Build output (regenerate with cartoon-reel/build.sh)
+*.mp4
+*.wav
+cartoon-reel/shots/
+node_modules/
+.env
