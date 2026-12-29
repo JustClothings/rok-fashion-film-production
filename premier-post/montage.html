@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>RÖK — premier post</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#v{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0d0a1c}
+canvas{position:absolute;left:0;top:0}
+#grain{position:absolute;inset:-200px;opacity:.045;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(5,0,12,.5) 100%)}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+#sub{position:absolute;left:200px;right:200px;bottom:96px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:37px;line-height:1.2;color:#f7e15c;letter-spacing:.005em;-webkit-text-stroke:5px rgba(12,8,6,.85);paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+#hook{position:absolute;left:0;right:0;top:52px;text-align:center;font-family:Inter,sans-serif;font-weight:800;font-size:64px;color:#fff;letter-spacing:-.01em;text-shadow:0 3px 18px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.8);opacity:0}
+#hook b{color:#f7e15c}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;font-family:Inter,sans-serif}
+#end .logo{font-weight:900;font-size:170px;letter-spacing:.12em;background:linear-gradient(180deg,#fff 0%,#c9ced8 45%,#7d8594 50%,#e9edf3 72%,#9aa1ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#end .l2{font-family:Caladea,serif;font-style:italic;color:#f3e6d3;font-size:54px;margin-top:10px}
+#end .cta{margin-top:60px;padding:16px 40px;border-radius:60px;background:linear-gradient(180deg,#fff,#c9ced8 50%,#e9edf3);color:#3a0617;font-weight:900;font-size:38px}
+</style></head><body><div id="v">
+<canvas id="gl" width="1920" height="1080"></canvas><canvas id="ov" width="1920" height="1080"></canvas>
+<div id="grain"></div><div id="vig"></div><div id="black"></div><div id="sub"></div><div id="hook"></div>
+<div id="end"><div class="logo">RÖK</div><div class="l2">Les belles pièces gardent leur valeur.</div><div class="cta">Lien en bio</div></div>
+</div>
+<script src="timeline.js"></script>
+<script>
+const FPS=24; window.FPS=FPS; window.DURATION=TL.DUR; window.W=1920; window.H=1080;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}, lerp=(a,b,k)=>a+(b-a)*k;
+const IW=1792, IH=1008, S=1080/IH, CX=960, CY=540;
+const SRC={a:'a-coiffeuse-dos.jpg',b:'b-appel.jpg',c:'c-miroir.jpg',d:'d-fenetre-sac.jpg',e:'p4-fenetre.jpg',f:'p2-lit.jpg',g:'p1-coiffeuse.jpg',h:'p3-visage.jpg'};
+
+/* ---- the character's features in each image (source px) ---- */
+// eyes for blinks: [cx, cy, rx, ry, angleDeg]
+const EYES={
+ c:[[1157,258,27,23,-4],[1268,279,39,19,6]],                    // her reflection in the mirror
+ d:[[900,198,28,17,-4],[982,193,17,17,0]],
+ g:[[1184,242,33,16,-3],[1294,238,29,16,4],[705,220,21,17,8]],  // reflection + her profile: they blink together
+ h:[[1000,462,72,40,-12],[1192,456,27,27,0]],
+};
+// soft local warps: sway = hair moving, breathe = chest/shoulders rising, plus one-off moves
+const sway=(x,y,r,ax,ay,f,ph=0)=>({x,y,r,mode:0,fn:t=>[ax*Math.sin(2*Math.PI*f*t+ph),ay*Math.sin(2*Math.PI*f*t+ph+1.3)]});
+const breathe=(x,y,r,amp,f,ph=0)=>({x,y,r,mode:1,fn:t=>[amp*(.5+.5*Math.sin(2*Math.PI*f*t+ph)),0]});
+const MOTION={
+ a:[sway(900,330,150,5,1.5,.45),sway(820,260,90,3,1,.5,1),breathe(900,520,230,.008,.24),{x:690,y:410,r:55,mode:0,fn:t=>[-7*ease(seg(t,.3,1.3)),3*ease(seg(t,.3,1.3))]}],
+ b:[{x:600,y:760,r:320,mode:0,fn:t=>[1.2*Math.sin(t*3.1),1*Math.sin(t*2.3+1)]},
+    {x:915,y:607,r:85,mode:0,fn:t=>{const p=seg(t,TL.TAP-.15,TL.TAP+.02)-seg(t,TL.TAP+.15,TL.TAP+.4);return [9*p,7*p]}}],   // finger presses the button
+ c:[sway(520,360,170,4,1.5,.4),sway(1085,330,90,3,1,.55,2),sway(1345,330,90,3,1,.5,1),breathe(1190,560,170,.007,.26)],
+ d:[sway(860,300,90,3,1,.5),sway(1010,280,90,3,1,.45,2),breathe(930,430,130,.008,.25)],
+ e:[sway(1060,330,170,4,1.5,.4),{x:1060,y:640,r:280,mode:1,fn:t=>[.012*Math.sin(Math.PI*seg(t,20.0,21.3))+.004*(.5+.5*Math.sin(t*1.6)),0]}],
+ f:[breathe(640,520,230,.009,.22),sway(560,330,90,1.5,1,.3)],
+ g:[sway(560,250,140,3,1,.45),sway(1360,300,90,3,1,.5,1),breathe(1240,560,160,.006,.25)],
+ h:[sway(1330,500,170,6,2,.35),sway(900,250,160,3,2,.3,1)],
+};
+/* ---- shot list, cut on the reference's cut points: [start,end,img,from{cx,cy,z},to{cx,cy,z},blinkTimes,extra,tint] ---- */
+const WARM=[1.16,1.0,.84], NIGHT=[.74,.78,.95], BED=[.92,.92,1];
+const SH=TL.SH;
+const SUBS=TL.SUBS;
+
+/* ---- WebGL: camera + soft local warps ---- */
+const cv=document.getElementById('gl'), gl=cv.getContext('webgl',{preserveDrawingBuffer:true});
+const VS=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+const FS=`precision highp float;uniform sampler2D tex;uniform vec3 cam;uniform float rot;uniform vec4 B[6];uniform vec2 D[6];uniform int n;uniform vec3 tint;
+void main(){vec2 s=vec2(gl_FragCoord.x,1080.-gl_FragCoord.y)-vec2(960.,540.);float c=cos(rot),si=sin(rot);s=vec2(c*s.x-si*s.y,si*s.x+c*s.y);
+ vec2 q=cam.xy+s/cam.z;
+ for(int i=0;i<6;i++){if(i>=n)break;vec2 d=q-B[i].xy;float w=exp(-dot(d,d)/(B[i].z*B[i].z));
+  if(B[i].w<.5) q-=D[i]*w; else q-=d*D[i].x*w;}
+ vec2 uv=q/vec2(${IW}.,${IH}.);
+ if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.){gl_FragColor=vec4(.051,.039,.11,1.);return;}
+ gl_FragColor=vec4(texture2D(tex,uv).rgb*tint,1.);}`;
+function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+const U=k=>gl.getUniformLocation(pr,k);
+const TEX={}, PIX={};
+function loadAll(){return Promise.all(Object.entries(SRC).map(([k,f])=>new Promise(res=>{const im=new Image();im.onload=()=>{
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);TEX[k]=t;
+ const c=document.createElement('canvas');c.width=IW;c.height=IH;const x=c.getContext('2d');x.drawImage(im,0,0);PIX[k]=x;res()};im.src='keyframes/'+f})))}
+const skinAt=(k,x,y)=>{const d=PIX[k].getImageData(Math.round(x)-4,Math.round(y)-4,9,9).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;return `rgb(${r/n|0},${g/n|0},${b/n|0})`};
+
+/* ---- 2D overlay: blinks, phone light, tap, city lights ---- */
+const ov=document.getElementById('ov').getContext('2d');
+function lidAmount(t,times){let c=0;for(const b of times){const d=t-b;if(d>-0.09&&d<0.16)c=Math.max(c,d<0?1+d/0.09:(d<0.05?1:1-(d-0.05)/0.11))}return clamp(c)}
+function drawLid(k,e,c,map,K){const [x,y,rx,ry,ang]=e;const [sx,sy]=map([x,y]);const R=rx*K, Ry=ry*K, a=ang*Math.PI/180;
+ ov.save();ov.filter='blur('+Math.max(1,K*.6).toFixed(1)+'px)';ov.translate(sx,sy);ov.rotate(a);
+ ov.beginPath();ov.ellipse(0,0,R*1.12,Ry*1.3,0,0,Math.PI*2);ov.clip();
+ const top=-Ry*1.35, edge=top+(Ry*2.5)*c;
+ ov.fillStyle=skinAt(k,x,y+ry+10);ov.fillRect(-R*1.3,top-4,R*2.6,edge-top+4);
+ ov.restore();ov.save();ov.translate(sx,sy);ov.rotate(a);
+ ov.strokeStyle='#1b0d12';ov.lineCap='round';ov.lineWidth=Math.max(2.5,Ry*0.22);
+ ov.beginPath();const sag=Ry*0.25*c;ov.moveTo(-R*1.05,edge-Ry*0.15);ov.quadraticCurveTo(0,edge+sag,R*1.08,edge-Ry*0.25);ov.stroke();ov.restore()}
+const LIGHTS={};
+function lights(id){if(LIGHTS[id])return LIGHTS[id];const L=[];let s=id==='d'?3:7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const box=id==='d'?[1180,1600,440,1000,700,1150]:[300,1450,420,980,820,1260];
+ while(L.length<70){const x=box[0]+r()*(box[1]-box[0]),y=box[2]+r()*(box[3]-box[2]);if(x>box[4]&&x<box[5])continue;L.push([x,y,r()*6.28,.6+r()*1.8])}return LIGHTS[id]=L}
+function glow(x,y,r,col,a){const g=ov.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));ov.fillStyle=g;ov.beginPath();ov.arc(x,y,r,0,7);ov.fill()}
+
+window.T=function(t){
+ const P=SH.find(p=>t>=p[0]&&t<p[1])||SH[SH.length-1];
+ const k=ease(seg(t,P[0],P[1])),A=P[3],B=P[4],img=P[2];
+ const z=lerp(A.z,B.z,k);
+ // slight hand-held drift, as if filmed
+ const dx=.6*Math.sin(t*.5), dy=.45*Math.sin(t*.4+1), rot=0;
+ const cx=lerp(A.cx,B.cx,k)+dx/(S*z), cy=lerp(A.cy,B.cy,k)+dy/(S*z), K=S*z;
+ gl.bindTexture(gl.TEXTURE_2D,TEX[img]);gl.uniform3f(U('cam'),cx,cy,K);const tn=P[7]||[1,1,1];gl.uniform3f(U('tint'),tn[0],tn[1],tn[2]);gl.uniform1f(U('rot'),rot);
+ const M=MOTION[img]||[];const bv=new Float32Array(24),dv=new Float32Array(12);
+ M.slice(0,6).forEach((m,i)=>{bv.set([m.x,m.y,m.r,m.mode],i*4);dv.set(m.fn(t),i*2)});
+ gl.uniform4fv(U('B'),bv);gl.uniform2fv(U('D'),dv);gl.uniform1i(U('n'),Math.min(6,M.length));
+ gl.viewport(0,0,1920,1080);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ const map=p=>[CX+(p[0]-cx)*K,CY+(p[1]-cy)*K];
+ ov.clearRect(0,0,1920,1080);
+ const c=lidAmount(t,P[5]); if(c>0&&EYES[img]) for(const e of EYES[img]) drawLid(img,e,c,map,K);
+ const ex=P[6];
+ if(ex==='buzz'){const on=(t%0.9)<0.55;const [x,y]=map([1255,548]);glow(x+(on?Math.sin(t*95)*3:0),y,(on?150:110)*z/1.5,'rgba(185,212,255,A)',on?.85:.4)}
+ if(ex==='tap'&&t>=TL.TAP){const r=seg(t,TL.TAP,TL.TAP+.6);const [x,y]=map([1000,682]);glow(x,y,60+r*260,'rgba(125,255,168,A)',.8*(1-r));ov.strokeStyle=`rgba(201,255,217,${.8*(1-r)})`;ov.lineWidth=5;ov.beginPath();ov.arc(x,y,50+r*120,0,7);ov.stroke()}
+ if(ex==='rim'){const [x,y]=map([330,330]);glow(x,y,330*z,'rgba(255,184,119,A)',.18+.12*Math.sin(t*1.7))}
+ if(ex==='lights'){for(const [lx,ly,ph,f] of lights(img)){const [x,y]=map([lx,ly]);const o=Math.max(0,Math.sin(t*f*2+ph));if(o<.55)continue;ov.fillStyle=`rgba(255,217,160,${(o-.55)*1.6})`;ov.beginPath();ov.arc(x,y,3.2*z,0,7);ov.fill()}}
+ if(ex==='lamp'){const [x,y]=map([90,120]);ov.globalCompositeOperation='lighter';glow(x,y,1100*z,'rgba(255,150,70,A)',.22+.02*Math.sin(t*9));glow(x,y,260*z,'rgba(255,200,140,A)',.35);ov.globalCompositeOperation='source-over'}
+ if(ex==='wake'){const [x,y]=map([340,500]);glow(x,y,160*z,'rgba(185,212,255,A)',.9*ease(seg(t,23.72,23.95)))}
+ if(ex==='bed'){const [x,y]=map([340,500]);glow(x,y,150*z,'rgba(185,212,255,A)',ease(seg(t,TL.BED+.4,TL.BED+.9))*(.45+.08*Math.sin(t*1.2)))}
+ if(ex==='glow'){const [x,y]=map([340,500]);glow(x,y,150*z,'rgba(185,212,255,A)',.45+.2*Math.sin(t*2.4))}
+ document.getElementById('black').style.opacity=seg(t,TL.BLACK,TL.BLACK+.6);
+ {const e=document.getElementById('end');e.style.opacity=ease(seg(t,TL.END,TL.END+.4));const lg=e.querySelector('.logo'),l2=e.querySelector('.l2'),ct=e.querySelector('.cta');const k1=ease(seg(t,TL.END,TL.END+.7)),k2=ease(seg(t,TL.END+.45,TL.END+1.0)),k3=ease(seg(t,TL.END+.8,TL.END+1.3));lg.style.transform=`translateY(${(1-k1)*40}px) scale(${1.06-.06*k1})`;lg.style.letterSpacing=(.2-.08*k1)+'em';l2.style.opacity=k2;l2.style.transform=`translateY(${(1-k2)*16}px)`;ct.style.opacity=k3;}
+ const fr=Math.floor(t*FPS/3);document.getElementById('grain').style.transform=`translate(${(fr*37)%200-100}px,${(fr*53)%200-100}px)`;
+ const H=TL.HOOK,ho=document.getElementById('hook');ho.innerHTML="POV : ta best t'appelle à <b>3h07</b>";ho.style.opacity=t<H[1]?1:Math.max(0,1-seg(t,H[1],H[1]+.15));  // on from frame 0: it is the thumbnail
+ const s=SUBS.find(s=>t>=s[0]&&t<s[1]);document.getElementById('sub').textContent=s?s[2]:'';
+};
+window.READY=loadAll().then(()=>{T(0);return true});
+</script></body></html>

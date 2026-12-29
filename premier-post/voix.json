@@ -1,0 +1,9 @@
+[
+ {"id":"v1","gap":0.0,"text":"Allô ? … Je te réveille pas ? … Non ? J'suis sûre que t'es encore devant ton miroir."},
+ {"id":"v2","gap":0.55,"text":"Écoute… je voulais juste te dire un truc."},
+ {"id":"v3","gap":0.6,"text":"T'es belle. Genre… vraiment. T'es drôle, t'es forte, t'es… toi, quoi."},
+ {"id":"v4","gap":0.65,"text":"Et je sais que parfois, t'oublies. Alors je te le redis."},
+ {"id":"v5","gap":0.8,"text":"T'es exactement là où tu dois être. Et tu vas y arriver. Je le sais."},
+ {"id":"v6","gap":0.9,"text":"Je t'aime, ok ?"},
+ {"id":"v7","gap":0.7,"text":"Allez… va dormir. Bonne nuit, ma belle."}
+]
