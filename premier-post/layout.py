@@ -20,7 +20,10 @@ for vid in ["v1","v2","v3","v4","v5","v6","v7"]:
     dur=p['end']-p['start']
     y=subprocess.run(['ffmpeg','-loglevel','error','-ss',f"{p['start']:.3f}",'-to',f"{p['end']:.3f}",'-i',p['file'],
         '-af',f'afade=t=in:d=0.02,afade=t=out:st={max(0,dur-0.1):.3f}:d=0.1,aresample={SR}','-f','f32le','-ac','1','-'],capture_output=True,check=True).stdout
-    y=np.frombuffer(y,np.float32); segs.append((t,y))
+    y=np.frombuffer(y,np.float32).copy()
+    fr=y[:len(y)//480*480].reshape(-1,480); r=np.sqrt((fr**2).mean(1)); act=r[r>10**(-45/20)]
+    y*=10**(-20/20)/np.sqrt((act**2).mean())          # every line at the same speech level (-20 dBFS while speaking)
+    y=np.clip(y,-0.98,0.98); segs.append((t,y))
     W=[dict(w=w['w'],s=t+w['s'],e=t+w['e']) for w in p['words']]
     # subtitle groups by share of letters over the spoken words
     wl=np.cumsum([L(w['w']) for w in W]); tot=wl[-1]; gl=np.cumsum([L(g) for g in G[vid]]); gl=gl/gl[-1]*tot

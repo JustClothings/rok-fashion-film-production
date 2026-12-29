@@ -15,7 +15,7 @@ if [ -n "$V" ]; then
   # natural close voice like the reference: soft top end (7.5 kHz), a little warmth, light compression;
   # the sound bed ducks under the voice
   ffmpeg -y -loglevel error -i sfx.wav -i "$V" -filter_complex \
-   "[1:a]aresample=48000,adelay=${DELAY}|${DELAY},highpass=f=80,lowpass=f=7500,equalizer=f=200:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=-1.5,acompressor=threshold=-22dB:ratio=2:attack=20:release=250:makeup=6,asplit[voice][key];[0:a]volume=0.85[bed0];[bed0][key]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=400[bed];[bed][voice]amix=inputs=2:normalize=0:duration=first[a]" \
+   "[1:a]aresample=48000,adelay=${DELAY}|${DELAY},highpass=f=80,lowpass=f=11000,equalizer=f=200:t=q:w=1:g=1,equalizer=f=4500:t=q:w=1:g=2.5,acompressor=threshold=-22dB:ratio=2:attack=8:release=250:makeup=6,asplit[voice][key];[0:a]volume=0.85[bed0];[bed0][key]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=400[bed];[bed][voice]amix=inputs=2:normalize=0:duration=first[a]" \
    -map "[a]" -c:a pcm_f32le _mix.wav
   # one fixed gain to -14 LUFS (keeps the quiet parts quiet), then a peak limiter
   I=$(ffmpeg -i _mix.wav -af ebur128 -f null - 2>&1 | grep -E "^ +I:" | tail -1 | awk '{print $2}')

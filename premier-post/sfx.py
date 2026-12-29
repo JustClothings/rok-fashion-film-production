@@ -62,7 +62,7 @@ while t<D-.5:
     madd(note(M(c[-1]+12),1.8),t+BAR*.5,.07*soft); madd(note(M(c[1]+12),1.8),t+BAR*.75,.06*soft)  # small melody notes
     k+=1; t+=BAR
 mus*=np.clip((tt-t0)/1.5,0,1)*np.clip((D-.1-tt)/1.8,0,1)
-out+=lp(mus,6000)*1.3
+out+=lp(mus,6000)*0.8
 # ---- original ringtone (soft marimba motif) until she answers ----
 def mar(f,d=.45):
     n=int(d*SR); t=np.arange(n)/SR; return (np.sin(2*np.pi*f*t)+.3*np.sin(2*np.pi*f*4*t)*np.exp(-t*30))*np.exp(-t*9)*env(n,.002,.05)

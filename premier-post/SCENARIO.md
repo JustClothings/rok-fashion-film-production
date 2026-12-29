@@ -38,7 +38,13 @@ Première image, qui sert aussi de miniature : le téléphone sur le marbre, « 
 
 ## Voix
 
-Chatterbox Multilingual (MIT), timbre chaud et grave (~175 Hz), expressivité 0,7. Quatre prises par phrase. Chaque prise est transcrite : on ne garde que celles qui disent exactement le texte, puis la plus claire.
+La voix est celle de la créatrice de la vidéo de référence (lorelooor), clonée avec son accord, que Batiste a confirmé le 29/12/2026. Garder la preuve écrite de cet accord. L'extrait de référence n'est pas dans le dépôt.
+
+- Extrait de 12 s de sa voix, isolé de la musique (UVR-MDX-NET Voc FT), ~170 Hz.
+- Chatterbox Multilingual (MIT), en français. Le réglage cfg 0 limite le passage de l'accent anglais, l'expressivité est à 0,5.
+- 4 prises par phrase, chaque prise transcrite. On ne garde que celles qui disent exactement le texte ; `voix_redo.py` refait une phrase ratée.
+- Chaque phrase est ramenée au même niveau. La musique est plus basse pour que le « t » de « t'es » reste net.
+- Chatterbox ajoute un filigrane audio invisible (Perth).
 
 ## Son
 
@@ -60,4 +66,4 @@ Chatterbox Multilingual (MIT), timbre chaud et grave (~175 Hz), expressivité 0,
 
 Hashtags : #y2k #vintage #secondemain #luxevintage #animation
 
-Avant de publier : activer « Contenu généré par IA », et créditer « Voix : Chatterbox (Resemble AI) / SIWIS (CC BY 4.0) » en commentaire ou dans la légende.
+Avant de publier : activer « Contenu généré par IA », et créditer la voix (« Voix : @lorelooor, avec son accord ») si elle le souhaite.

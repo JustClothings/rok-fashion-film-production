@@ -9,7 +9,8 @@ L=json.load(open(os.path.join(HERE,'voix.json'))); REF=sys.argv[1]; N=int(os.env
 EX=float(os.environ.get('EXAG','0.7')); CFG=float(os.environ.get('CFG','0.3')); TEMP=float(os.environ.get('TTS_TEMPERATURE','0.85'))
 def norm(s):
     s=s.lower().replace("’","'"); s=re.sub(r"\bj'","je ",s); s=re.sub(r"\bt'es\b","tu es",s); s=s.replace("'"," ")
-    return re.sub(r"[^a-zàâçéèêëîïôûùüÿœ ]"," ",s).split()
+    w=re.sub(r"[^a-zàâçéèêëîïôûùüÿœ ]"," ",s).split()
+    return [{"t":"tu","j":"je"}.get(x,x) for x in w]   # whisper splits t'es / j'suis into t' + es
 tts=ChatterboxMultilingualTTS.from_pretrained(device="cpu"); asr=WhisperModel("small",device="cpu",compute_type="int8")
 res=[]
 for i,l in enumerate(L):
